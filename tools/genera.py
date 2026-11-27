@@ -45,11 +45,27 @@ def esc(s):
 
 
 def fotos_de(casa):
-    """Las fotos de una casa, por orden de archivo."""
+    """Las fotos de una casa, por orden de archivo.
+
+    Si la casa trae "portada" en casas.json, esa foto pasa al frente: es la que
+    encabeza su página y la que sale en su tarjeta. Así se cambia la imagen con
+    la que se presenta una casa sin renombrar archivos ni tocar el manifiesto.
+    El número es el del archivo: "portada": 10 → 10-grande.jpg.
+    """
     carpeta = RAIZ / 'fotos' / casa['carpeta']
     if not carpeta.is_dir():
         return []
     grandes = sorted(carpeta.glob('*-grande.jpg'))
+    elegida = casa.get('portada')
+    if elegida:
+        nombre = f'{int(elegida):02d}-grande.jpg'
+        for i, f in enumerate(grandes):
+            if f.name == nombre:
+                grandes.insert(0, grandes.pop(i))
+                break
+        else:
+            print(f'Aviso: {casa["slug"]} pide la portada {nombre} y no está; '
+                  f'se queda la primera.')
     return [(f'fotos/{casa["carpeta"]}/{f.name}',
              f'fotos/{casa["carpeta"]}/{f.name.replace("-grande", "-tarjeta")}')
             for f in grandes]
