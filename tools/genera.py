@@ -15,6 +15,9 @@ import json
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import seo  # noqa: E402  (etiquetas SEO compartidas)
+
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -38,6 +41,15 @@ INCLUIDO_EN = (
     '<div><h3>Air conditioning</h3><p>In every bedroom, each with its own bathroom.</p></div>'
     '<div><h3>Self check-in</h3><p>Keypad lock, so you arrive whenever you like.</p></div>'
 )
+
+
+# Lo mismo en texto plano, para los datos estructurados.
+INCLUIDO_LD_ES = ['Casa completa y privada', 'Limpieza diaria', 'Internet Starlink',
+                  'Alberca y plunge pool', 'Aire acondicionado en todas las recámaras',
+                  'Llegada autónoma con cerradura de código']
+INCLUIDO_LD_EN = ['The whole house, privately', 'Daily cleaning', 'Starlink internet',
+                  'Pool and plunge pool', 'Air conditioning in every bedroom',
+                  'Self check-in with keypad lock']
 
 
 def esc(s):
@@ -144,6 +156,19 @@ def pagina(casa, casas, en):
     otro_idioma = (f'../../casas/{casa["slug"]}.html' if en
                    else f'../en/houses/{casa["slug"]}.html')
 
+    url_es = f'{seo.DOMINIO}casas/{casa["slug"]}.html'
+    url_en = f'{seo.DOMINIO}en/houses/{casa["slug"]}.html'
+    imagen = f'{seo.DOMINIO}{portada}' if portada else ''
+    descripcion = (f"{casa['resumen'][idioma]} {casa['huespedes']} {t['huespedes']}, "
+                   f"{casa['recamaras']} {t['recamaras']}. La Punta de Zicatela, Puerto Escondido.")
+    ld = seo.limpia({'@context': 'https://schema.org', '@graph': [
+        seo.casa_ld(casa, en, url_en if en else url_es, imagen,
+                    INCLUIDO_LD_EN if en else INCLUIDO_LD_ES),
+        seo.migas(en, [(nombre, url_en if en else url_es)]),
+    ]})
+    etiquetas_seo = seo.etiquetas(url_es, url_en, en, f'{nombre} · Punta Collection',
+                                  descripcion, imagen, ld)
+
     return f"""<!doctype html>
 <html lang="{idioma}">
 <head>
@@ -156,6 +181,7 @@ def pagina(casa, casas, en):
 <meta property="og:description" content="{esc(casa['resumen'][idioma])}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://puntacollection.com/{portada}">
+{etiquetas_seo}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">

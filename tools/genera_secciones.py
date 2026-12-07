@@ -14,6 +14,9 @@ import json
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import seo  # noqa: E402  (etiquetas SEO compartidas)
+
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -58,6 +61,21 @@ def pagina(sec, secciones, casas, en):
 
     otro_idioma = (f'../secciones/{sec["slug"]}.html' if en
                    else f'../en/{sec["slug_en"]}.html')
+
+    url_es = f'{seo.DOMINIO}secciones/{sec["slug"]}.html'
+    url_en = f'{seo.DOMINIO}en/{sec["slug_en"]}.html'
+    grafo = [seo.migas(en, [(sec['titulo'][idioma], url_en if en else url_es)])]
+    if sec.get('preguntas'):
+        # Las mismas preguntas que se ven en la página, para buscadores y asistentes de IA.
+        grafo.append({'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q['p'][idioma],
+             'acceptedAnswer': {'@type': 'Answer', 'text': q['r'][idioma]}}
+            for q in sec['preguntas']]})
+    etiquetas_seo = seo.etiquetas(
+        url_es, url_en, en, f"{sec['titulo'][idioma]} · Punta Collection",
+        sec['entradilla'][idioma],
+        f'{seo.DOMINIO}{portada}' if portada else '',
+        {'@context': 'https://schema.org', '@graph': grafo})
 
     cuerpo = ''
     if sec.get('bloques'):
@@ -106,6 +124,7 @@ def pagina(sec, secciones, casas, en):
 <meta property="og:description" content="{esc(sec['entradilla'][idioma])}">
 <meta property="og:type" content="website">
 {f'<meta property="og:image" content="https://puntacollection.com/{portada}">' if portada else ''}
+{etiquetas_seo}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">

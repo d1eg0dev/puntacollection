@@ -1,0 +1,74 @@
+# Punta Collection — La Punta de Zicatela, Puerto Escondido
+# Sitio público: buscadores y asistentes de IA pueden leerlo.
+
+User-agent: *
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: Applebot
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /apps-script/
+Disallow: /tools/
+
+Sitemap: https://puntacollection.com/sitemap.xml
