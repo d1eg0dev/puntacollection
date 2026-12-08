@@ -51,8 +51,13 @@ python3 tools/ical_a_json.py aloha-punta=aloha.ics punta-vista=vista.ics \
   punta-maeva=maeva.ics punta-rosa=rosa.ics
 ```
 
-Es una foto fija del día en que se generó: para que se actualice solo hace
-falta el Apps Script con los enlaces iCal.
+El flujo **Actualizar calendario** (`.github/workflows/calendario.yml`) lo
+hace solo cada tres horas, con los enlaces iCal guardados en el secreto
+`CASAS_ICAL` del repo (Settings · Secrets and variables · Actions):
+
+```
+{"aloha-punta":"https://www.airbnb.com/calendar/ical/….ics?t=…", "punta-vista":"…", "punta-maeva":"…", "punta-rosa":"…"}
+```
 
 ### 2 · WhatsApp
 

@@ -8,13 +8,17 @@ nada de eso sale de aquí ni entra al repo.
 
     python3 tools/ical_a_json.py aloha-punta=ruta/aloha.ics punta-vista=ruta/vista.ics ...
 
-Cada argumento es <slug de la casa>=<ruta al .ics>.
+Cada argumento es <slug de la casa>=<ruta al .ics o URL https>. Sin
+argumentos, lee la variable de entorno CASAS_ICAL (el secreto del repo que usa
+el flujo calendario.yml): {"aloha-punta": "https://…ics", …}.
 """
 
 import datetime as dt
 import json
+import os
 import pathlib
 import sys
+import urllib.request
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
@@ -39,7 +43,17 @@ def noches(txt):
     return sorted(dias)
 
 
+def lee(origen):
+    if origen.startswith('https://'):
+        pet = urllib.request.Request(origen, headers={'User-Agent': 'Mozilla/5.0'})
+        return urllib.request.urlopen(pet, timeout=60).read().decode('utf-8')
+    return pathlib.Path(origen).read_text(encoding='utf-8')
+
+
 def main(args):
+    if not args and os.environ.get('CASAS_ICAL'):
+        enlaces = json.loads(os.environ['CASAS_ICAL'])
+        args = [f'{s}={u if isinstance(u, str) else u[0]}' for s, u in enlaces.items()]
     if not args:
         print(__doc__)
         return 1
@@ -48,7 +62,7 @@ def main(args):
     casas = datos.get('casas', {})
     for arg in args:
         slug, ruta = arg.split('=', 1)
-        casas[slug] = noches(pathlib.Path(ruta).read_text(encoding='utf-8'))
+        casas[slug] = noches(lee(ruta))
         print(f'  {slug}: {len(casas[slug])} noches ocupadas')
     datos = {
         '_nota': 'Respaldo del calendario, sacado de los .ics de Airbnb con '
