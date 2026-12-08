@@ -177,23 +177,36 @@
       if (b <= a) return pinta(T.orden, false);
       if (a < hoy()) return pinta(T.pasado, false);
 
-      if (!DISPONIBILIDAD) return directo(casa, a, b, g);
-
       pinta(T.buscando, false, true);
-      var url = DISPONIBILIDAD + '?casa=' + encodeURIComponent(casa || 'todas');
-      fetch(url)
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (!d.ok) throw new Error(d.error || 'sin respuesta');
-          resuelve(d, casa, a, b, g);
-        })
+      consulta(casa)
+        .then(function (d) { resuelve(d, casa, a, b, g); })
         .catch(function () {
-          // Si el calendario no responde, el huésped no se puede quedar sin
-          // salida: se le ofrece WhatsApp y lo confirmamos a mano.
+          // Si no hay calendario de ninguna forma, el huésped no se puede
+          // quedar sin salida: se le ofrece WhatsApp y lo confirmamos a mano.
+          if (!DISPONIBILIDAD) return directo(casa, a, b, g);
           pinta('<b>' + T.error + '</b><br>' + T.errorPie, true,
             false, mensaje(casa, a, b, g));
         });
     });
+
+    // Primero el Apps Script (en vivo); si falla, assets/ocupadas.json, que
+    // sale de los .ics con tools/ical_a_json.py. Devuelve la misma forma.
+    function consulta(casa) {
+      var vivo = DISPONIBILIDAD
+        ? fetch(DISPONIBILIDAD + '?casa=' + encodeURIComponent(casa || 'todas'))
+            .then(function (r) { return r.json(); })
+            .then(function (d) { if (!d.ok) throw new Error(d.error || ''); return d; })
+        : Promise.reject(new Error('sin calendario'));
+      return vivo.catch(function () {
+        var base = document.documentElement.lang === 'en' ? '../' : '';
+        return fetch(base + 'assets/ocupadas.json', { cache: 'no-cache' })
+          .then(function (r) { if (!r.ok) throw new Error('sin respaldo'); return r.json(); })
+          .then(function (j) {
+            return casa ? { ok: true, ocupadas: j.casas[casa] || [] }
+                        : { ok: true, casas: j.casas };
+          });
+      });
+    }
 
     function resuelve(d, casa, a, b, g) {
       var noches = nochesEntre(a, b);

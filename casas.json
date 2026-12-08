@@ -25,10 +25,29 @@
         "en": "The largest of them all, with a spectacular 150 m² palapa on the rooftop."
       },
       "texto": {
-        "es": "La casa más grande de la colección y la más cercana a la playa: trescientos metros de calle tranquila y ya estás en la arena de La Punta. Abajo, la alberca bajo una palapa de ciento cincuenta metros cuadrados, con hamaca y tumbonas, que es donde acaba pasando el día todo el mundo. Arriba, el plunge pool para el atardecer. Cuatro recámaras con su baño cada una, así que caben diez sin que nadie tenga que compartir.",
-        "en": "The largest house in the collection and the closest to the sand: three hundred metres of quiet street and you are on La Punta beach. Downstairs, the pool under a hundred-and-fifty-square-metre palapa, with a hammock and sun loungers, which is where everyone ends up spending the day. Upstairs, the plunge pool for sunset. Four bedrooms each with its own bathroom, so ten people fit without anyone having to share."
+        "es": "La casa más amplia de la colección y la más cercana al mar: a trescientos metros de la playa de La Punta, por una calle tranquila. Abajo, la alberca rodeada de camastros y una hamaca para las horas de sol. Arriba, una palapa de 150 m² en el rooftop y el plunge pool para ver caer el sol. Cuatro recámaras, cada una con su baño, para diez huéspedes.",
+        "en": "The most spacious house in the collection and the closest to the sea: three hundred metres from La Punta beach along a quiet street. Downstairs, the pool surrounded by sun beds and a hammock for the sunny hours. Upstairs, a 150 m² palapa on the rooftop and the plunge pool for watching the sun go down. Four bedrooms, each with its own bathroom, for ten guests."
       },
-      "portada": 2
+      "portada": 2,
+      "habitaciones": [
+        {
+          "es": "2 camas queen",
+          "en": "2 queen beds"
+        },
+        {
+          "es": "2 camas queen",
+          "en": "2 queen beds"
+        },
+        {
+          "es": "1 cama king",
+          "en": "1 king bed"
+        },
+        {
+          "es": "1 cama king",
+          "en": "1 king bed"
+        }
+      ],
+      "tiktok": "casaalohapunta"
     },
     {
       "slug": "punta-vista",
@@ -54,10 +73,29 @@
         "en": "Open views over the whole bay of Zicatela, straight from the pool."
       },
       "texto": {
-        "es": "Está más arriba que las demás, y eso lo cambia todo: desde la alberca se ve la bahía entera de Zicatela, con la sierra detrás. Arcos encalados, celosías de madera y azulejo pintado a mano, con una silla colgante sobre el agua que es la foto que todo el mundo manda al llegar. Cuatro recámaras para diez huéspedes, y el atardecer se ve sin moverse de la tumbona.",
-        "en": "It sits higher than the others, and that changes everything: from the pool you can see the whole bay of Zicatela, with the mountains behind. Whitewashed arches, wooden latticework and hand-painted tile, with a hanging chair over the water that is the photo everyone sends the moment they arrive. Four bedrooms for ten guests, and the sunset arrives without you leaving the lounger."
+        "es": "Está más arriba que las demás, y eso lo cambia todo: desde la alberca se abre la bahía entera de Zicatela, con la sierra al fondo. Arcos imponentes, celosías de madera y azulejo pintado a mano, con una silla colgante sobre el agua que se vuelve la foto favorita de cada estancia. Cuatro recámaras para diez huéspedes, y el atardecer se disfruta sin moverse del camastro.",
+        "en": "It sits higher than the others, and that changes everything: from the pool the whole bay of Zicatela opens up, with the mountains behind. Striking arches, wooden latticework and hand-painted tile, with a hanging chair over the water that becomes everyone's favourite photo. Four bedrooms for ten guests, and the sunset comes to you on the sun bed."
       },
-      "portada": 10
+      "portada": 10,
+      "habitaciones": [
+        {
+          "es": "1 cama king",
+          "en": "1 king bed"
+        },
+        {
+          "es": "1 cama queen",
+          "en": "1 queen bed"
+        },
+        {
+          "es": "1 cama queen",
+          "en": "1 queen bed"
+        },
+        {
+          "es": "1 cama king y 1 matrimonial",
+          "en": "1 king and 1 double bed"
+        }
+      ],
+      "tiktok": "casapuntavista"
     },
     {
       "slug": "punta-maeva",
@@ -83,10 +121,24 @@
         "en": "A pool surrounded by greenery and a rooftop with sea views."
       },
       "texto": {
-        "es": "La más verde de las cuatro: la alberca queda metida entre vegetación, con sombra buena a media tarde, y el rooftop se abre al mar por encima de los árboles. Tonos suaves, cerámica y madera, sin un solo color que grite. Tres recámaras con baño propio para ocho huéspedes, a siete minutos a pie de la playa.",
-        "en": "The greenest of the four: the pool sits tucked among the plants, with good shade by mid-afternoon, and the rooftop opens to the sea above the trees. Soft tones, ceramics and wood, without a single colour that shouts. Three bedrooms each with its own bathroom for eight guests, a seven minute walk from the beach."
+        "es": "La más verde de las cuatro: la alberca está rodeada de vegetación, con buena sombra por la tarde, y el rooftop se abre al mar por encima de los árboles. Tonos suaves, cerámica y madera para una casa serena. Tres recámaras con baño propio para ocho huéspedes, a siete minutos caminando de la playa.",
+        "en": "The greenest of the four: the pool is surrounded by plants, with good shade in the afternoon, and the rooftop opens to the sea above the trees. Soft tones, ceramics and wood make for a calm, serene house. Three bedrooms each with its own bathroom for eight guests, a seven-minute walk from the beach."
       },
-      "portada": 2
+      "portada": 2,
+      "habitaciones": [
+        {
+          "es": "1 cama king y 1 queen",
+          "en": "1 king and 1 queen bed"
+        },
+        {
+          "es": "1 cama queen",
+          "en": "1 queen bed"
+        },
+        {
+          "es": "1 cama king",
+          "en": "1 king bed"
+        }
+      ]
     },
     {
       "slug": "punta-rosa",
@@ -112,10 +164,20 @@
         "en": "The cosiest, with a pink palette and architectural details full of character."
       },
       "texto": {
-        "es": "La más pequeña y la que tiene más personalidad: rosas terrosos, azul en los cojines, cerámica por todos lados y un domo de ladrillo que por dentro parece otra cosa. Pensada para seis, que es el número en el que una casa todavía se siente de una sola familia. Pérgola de madera en el rooftop y la playa a siete minutos caminando.",
-        "en": "The smallest and the one with the most character: earthy pinks, blue in the cushions, ceramics everywhere and a brick dome that looks like something else entirely from inside. Made for six, which is the number at which a house still feels like it belongs to one family. A wooden pergola on the rooftop and the beach a seven minute walk away."
+        "es": "La más íntima y la de más personalidad: rosas terrosos, toques de azul, cerámica artesanal y un domo de ladrillo que sorprende por dentro. Pensada para seis huéspedes, con pérgola de madera en el rooftop y la playa a siete minutos caminando.",
+        "en": "The most intimate house and the one with the most character: earthy pinks, touches of blue, handmade ceramics and a brick dome that surprises from the inside. Made for six guests, with a wooden pergola on the rooftop and the beach a seven-minute walk away."
       },
-      "portada": 4
+      "portada": 4,
+      "habitaciones": [
+        {
+          "es": "1 cama king y 1 queen",
+          "en": "1 king and 1 queen bed"
+        },
+        {
+          "es": "1 cama queen",
+          "en": "1 queen bed"
+        }
+      ]
     }
   ]
 }

@@ -40,6 +40,20 @@ los sirve en JSON.
 5. Pegar la URL `/exec` en tres sitios: `DISPONIBILIDAD` en `assets/sitio.js`,
    y `DESTINO` en `resena.html` y en `en/review.html`.
 
+### 1b · Respaldo del calendario
+
+Si el Apps Script no responde (o no está puesto), el calendario y el
+buscador usan `assets/ocupadas.json`: sólo las noches ocupadas, sin códigos
+de reserva ni teléfonos. Se regenera con los `.ics` exportados de Airbnb:
+
+```
+python3 tools/ical_a_json.py aloha-punta=aloha.ics punta-vista=vista.ics \
+  punta-maeva=maeva.ics punta-rosa=rosa.ics
+```
+
+Es una foto fija del día en que se generó: para que se actualice solo hace
+falta el Apps Script con los enlaces iCal.
+
 ### 2 · WhatsApp
 
 `WHATSAPP` en `assets/sitio.js`, en formato internacional y sin signos
