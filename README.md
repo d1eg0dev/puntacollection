@@ -52,7 +52,7 @@ python3 tools/ical_a_json.py aloha-punta=aloha.ics punta-vista=vista.ics \
 ```
 
 El flujo **Actualizar calendario** (`.github/workflows/calendario.yml`) lo
-hace solo cada tres horas, con los enlaces iCal guardados en el secreto
+hace solo cada hora, con los enlaces iCal guardados en el secreto
 `CASAS_ICAL` del repo (Settings · Secrets and variables · Actions):
 
 ```
