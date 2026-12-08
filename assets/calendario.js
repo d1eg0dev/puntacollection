@@ -166,23 +166,34 @@
     pinta();
   });
 
-  if (!CFG.DISPONIBILIDAD) {
-    // Sin calendario conectado se pinta igual, con todo libre: el huésped
-    // elige fechas y las pedimos por WhatsApp. Peor sería no enseñar nada.
-    pinta();
-    aviso(T.sinCalendario);
-    return;
+  // Respaldo: assets/ocupadas.json, sacado de los .ics con tools/ical_a_json.py.
+  // Si el Apps Script no responde o no está puesto, el calendario sale igual
+  // con las noches ocupadas que había al generar ese archivo.
+  var BASE = (document.currentScript && document.currentScript.src || '')
+    .replace(/assets\/calendario\.js.*$/, '');
+  function respaldo() {
+    return fetch(BASE + 'assets/ocupadas.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.casas || !d.casas[SLUG]) throw new Error('sin respaldo');
+        ocupadas = d.casas[SLUG];
+        pinta();
+      });
   }
 
-  fetch(CFG.DISPONIBILIDAD + '?casa=' + encodeURIComponent(SLUG))
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      if (!d.ok) throw new Error(d.error || '');
-      ocupadas = d.ocupadas || [];
-      pinta();
-    })
-    .catch(function () {
-      pinta();
-      aviso(T.error);
-    });
+  var vivo = CFG.DISPONIBILIDAD
+    ? fetch(CFG.DISPONIBILIDAD + '?casa=' + encodeURIComponent(SLUG))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.ok) throw new Error(d.error || '');
+          ocupadas = d.ocupadas || [];
+          pinta();
+        })
+    : Promise.reject(new Error('sin calendario'));
+
+  vivo.catch(respaldo).catch(function () {
+    // Ni en vivo ni respaldo: se pinta todo libre y se pide por WhatsApp.
+    pinta();
+    aviso(CFG.DISPONIBILIDAD ? T.error : T.sinCalendario);
+  });
 })();

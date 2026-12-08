@@ -1,0 +1,49 @@
+name: Actualizar calendario
+
+# Baja los iCal de Airbnb de las cuatro casas y regenera
+# assets/ocupadas.json (solo fechas). Así el calendario del sitio se
+# mantiene al día aunque el Apps Script no responda.
+#
+# Los enlaces iCal viven en el secreto CASAS_ICAL del repo, nunca en el
+# código: dejan ver el calendario completo de cada casa a quien los tenga.
+#   {"aloha-punta":"https://…ics","punta-vista":"…","punta-maeva":"…","punta-rosa":"…"}
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # cada hora
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendario
+  cancel-in-progress: false
+
+jobs:
+  calendario:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bajar los iCal y regenerar ocupadas.json
+        env:
+          CASAS_ICAL: ${{ secrets.CASAS_ICAL }}
+        run: |
+          if [ -z "$CASAS_ICAL" ]; then
+            echo "Falta el secreto CASAS_ICAL"; exit 1
+          fi
+          python3 tools/ical_a_json.py
+
+      - name: Guardar si cambió
+        run: |
+          # La fecha de "actualizado" cambia cada día; solo se guarda si
+          # cambiaron las noches ocupadas.
+          if git diff --quiet -- assets/ocupadas.json; then exit 0; fi
+          if git diff -U0 -- assets/ocupadas.json | grep -E '^[+-] ' | grep -vq '"actualizado"'; then
+            git config user.name  "calendario-bot"
+            git config user.email "calendario-bot@users.noreply.github.com"
+            git add assets/ocupadas.json
+            git commit -m "Calendario: noches ocupadas al día"
+            git push
+          fi

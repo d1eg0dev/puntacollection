@@ -52,6 +52,25 @@ INCLUIDO_LD_EN = ['The whole house, privately', 'Daily cleaning', 'Starlink inte
                   'Self check-in with keypad lock']
 
 
+# Iconos de redes, en línea para que hereden el color del texto.
+ICONO_IG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/>'
+            '<circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="lleno"/></svg>')
+ICONO_TT = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/>'
+            '<path d="M14 3c.4 2.9 2.4 4.8 5 5"/></svg>')
+
+
+def redes(casa, en):
+    """Enlaces a Instagram y TikTok de la casa, los que tenga."""
+    r = ''
+    if casa.get('instagram'):
+        r += (f'<a class="red" href="https://instagram.com/{casa["instagram"]}" target="_blank" '
+              f'rel="noopener" aria-label="Instagram {esc(casa["nombre"])}">{ICONO_IG}</a>')
+    if casa.get('tiktok'):
+        r += (f'<a class="red" href="https://www.tiktok.com/@{casa["tiktok"]}" target="_blank" '
+              f'rel="noopener" aria-label="TikTok {esc(casa["nombre"])}">{ICONO_TT}</a>')
+    return f'<div class="redes">{r}</div>' if r else ''
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -134,6 +153,11 @@ def pagina(casa, casas, en):
                f'<button type="button" class="atras" aria-label="Anterior">‹</button>'
                f'<button type="button" class="adelante" aria-label="Siguiente">›</button>'
                f'</div>')
+
+    recamaras = ''.join(
+        f'<div class="recamara"><span>{"Bedroom" if en else "Recámara"} {i}</span>'
+        f'<b>{esc(h[idioma])}</b></div>'
+        for i, h in enumerate(casa.get('habitaciones', []), 1))
 
     tarjetas_otras = ''
     for c in otras:
@@ -224,6 +248,7 @@ def pagina(casa, casas, en):
       <span>★ {esc(casa['estrellas'])} · {esc(casa['resenas'])} {t['resenas']}</span>
       <span>{esc(casa['ubicacion'][idioma])}</span>
     </div>
+    {redes(casa, en)}
   </div>
 </section>
 
@@ -238,7 +263,18 @@ def pagina(casa, casas, en):
   </div>
 </section>
 
-<section id="disponibilidad" class="hondo">
+<section class="hondo">
+  <div class="envoltura">
+    <div class="cabecera oculto">
+      <p class="rotulo">{'Where you sleep' if en else 'Dónde duermes'}</p>
+      <h2 style="margin:12px 0 14px">{'The bedrooms' if en else 'Las recámaras'}</h2>
+      <p class="entradilla">{(f"{casa['recamaras']} bedrooms with air conditioning, for up to {casa['huespedes']} guests." if en else f"{casa['recamaras']} recámaras con aire acondicionado, para hasta {casa['huespedes']} huéspedes.")}</p>
+    </div>
+    <div class="recamaras oculto">{recamaras}</div>
+  </div>
+</section>
+
+<section id="disponibilidad">
   <div class="envoltura">
     <div class="cabecera oculto">
       <p class="rotulo">{t['disponibilidad']}</p>
@@ -249,7 +285,7 @@ def pagina(casa, casas, en):
   </div>
 </section>
 
-<section>
+<section class="hondo">
   <div class="envoltura">
     <div class="cabecera oculto">
       <p class="rotulo">{'In every house' if en else 'En todas las casas'}</p>
@@ -259,7 +295,7 @@ def pagina(casa, casas, en):
   </div>
 </section>
 
-<section class="hondo">
+<section>
   <div class="envoltura">
     <div class="cabecera oculto">
       <p class="rotulo">{t['otras']}</p>

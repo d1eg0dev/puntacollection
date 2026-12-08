@@ -395,3 +395,71 @@ footer a:hover{color:#fff}
 .mas::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;
   border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
 .mas:hover{color:var(--tinta)}
+
+/* ── Cambios de Maialen y Romain (dic 2026) ──────────────────────── */
+
+/* Textos justificados: los párrafos, no los títulos ni lo centrado. */
+.entradilla,.casa p,.incluido p,.bloque p,section .envoltura > p,.cabecera p.entradilla{
+  text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.centrada .entradilla,.portada .entradilla,.casa-portada .entradilla{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.centrada .entradilla{text-align:center}
+
+/* Cifras centradas. */
+.cifra{text-align:center}
+
+/* Fechas más grandes y legibles en el buscador. */
+.campo label{font-size:11.5px;color:var(--suave)}
+.campo select,.campo input{padding:15px 14px;font-size:16px;min-height:54px;
+  border:1.5px solid rgba(31,27,22,.22)}
+.campo input[type=date]{font-weight:500}
+.buscador .boton{height:54px;font-size:15px}
+
+/* Calendario: casillas más grandes, con borde, y lo ocupado bien marcado. */
+.calendario{padding:28px}
+.rejilla{gap:5px}
+.dia-cab{font-size:12px;font-weight:600;color:var(--suave)}
+.dia{font-size:16px;font-weight:500;min-height:46px;border:1px solid var(--linea);
+  background:var(--cal)}
+.dia:hover:not(:disabled){background:var(--mar-palido);border-color:var(--mar)}
+.dia.pasado{border-color:transparent;background:transparent}
+.dia.ocupado{background-color:#EFE3D6;border-color:transparent;color:#9B7B66}
+.dia.elegido{border-color:var(--mar)}
+.leyenda{font-size:13.5px}
+.leyenda i{width:14px;height:14px}
+.mes-alto{font-size:1.4rem}
+@media(max-width:640px){.dia{min-height:40px;font-size:15px}.calendario{padding:18px}}
+
+/* Las casas: toda la tarjeta es el enlace. */
+.casa{position:relative;cursor:pointer}
+.casa h3 a::after{content:'';position:absolute;inset:0;z-index:1}
+.casa .redes{position:relative;z-index:2;margin-top:auto;padding-top:18px}
+.casa .alto{align-items:center}
+
+/* Redes de cada casa. */
+.redes{display:flex;gap:10px;margin-top:18px}
+.red{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;border:1px solid var(--linea);color:var(--suave);
+  transition:background .2s,color .2s}
+.red:hover{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.red svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.red svg .lleno{fill:currentColor;stroke:none}
+.casa-portada .red{border-color:rgba(255,255,255,.5);color:#fff}
+.casa-portada .red:hover{background:#fff;color:var(--tinta)}
+
+/* Galería sin marco: cada foto con su proporción, sin bandas beige. */
+.tira a{flex:0 0 auto;aspect-ratio:auto;height:min(64vh,560px);background:none}
+.tira img{width:auto;height:100%;max-width:none;object-fit:cover}
+@media(max-width:640px){
+  .tira a{height:300px;max-width:88vw}
+  .tira img{max-width:88vw}
+}
+
+/* Recámaras. */
+.recamaras{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.recamara{background:var(--cal);border-radius:var(--radio);padding:22px 24px;
+  border-top:3px solid var(--mar)}
+.recamara span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--tenue);font-weight:500}
+.recamara b{display:block;margin-top:8px;font-family:var(--display);font-weight:500;
+  font-size:1.35rem;line-height:1.2}
