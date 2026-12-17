@@ -1,6 +1,6 @@
 {
  "_nota": "Respaldo del calendario, sacado de los .ics de Airbnb con tools/ical_a_json.py. Solo fechas. Se usa si el Apps Script no responde.",
- "actualizado": "2026-12-16",
+ "actualizado": "2026-12-17",
  "casas": {
   "aloha-punta": [
    "2026-12-15",
@@ -89,7 +89,8 @@
    "2027-09-16",
    "2027-09-17",
    "2027-09-18",
-   "2028-12-15"
+   "2028-12-15",
+   "2028-12-16"
   ],
   "punta-maeva": [
    "2026-12-13",
@@ -353,7 +354,8 @@
    "2027-05-08",
    "2027-05-09",
    "2027-05-10",
-   "2028-12-15"
+   "2028-12-15",
+   "2028-12-16"
   ]
  }
 }
