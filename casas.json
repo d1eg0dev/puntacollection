@@ -47,7 +47,7 @@
           "en": "1 king bed"
         }
       ],
-      "tiktok": "casaalohapunta"
+      "tiktok": "puntavibes"
     },
     {
       "slug": "punta-vista",
@@ -95,7 +95,7 @@
           "en": "1 king and 1 double bed"
         }
       ],
-      "tiktok": "casapuntavista"
+      "tiktok": "puntavibes"
     },
     {
       "slug": "punta-maeva",
@@ -138,7 +138,8 @@
           "es": "1 cama king",
           "en": "1 king bed"
         }
-      ]
+      ],
+      "tiktok": "puntavibes"
     },
     {
       "slug": "punta-rosa",
@@ -177,7 +178,8 @@
           "es": "1 cama queen",
           "en": "1 queen bed"
         }
-      ]
+      ],
+      "tiktok": "puntavibes"
     }
   ]
 }

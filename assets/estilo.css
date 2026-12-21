@@ -463,3 +463,97 @@ footer a:hover{color:#fff}
   color:var(--tenue);font-weight:500}
 .recamara b{display:block;margin-top:8px;font-family:var(--display);font-weight:500;
   font-size:1.35rem;line-height:1.2}
+
+/* ── Estilo Casita (dic 2026) ────────────────────────────────────────
+   Pedido de Maialen: tipografía y tonos más cálidos, como casitahomes.com.
+   Instrument Serif (títulos) + Instrument Sans (texto), café en lugar del
+   verde mar, buscador en una sola píldora y reseñas en tarjeta. */
+:root{
+  --display:'Instrument Serif',Georgia,serif;
+  --texto:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --papel:#F8F5EE;
+  --papel-hondo:#F1EBDD;
+  --tinta:#2B1D14;
+  --suave:#6B5D52;
+  --mar:#633E2B;            /* antes verde mar; ahora café */
+  --mar-palido:#F1EBDD;
+  --cafe-hondo:#2B1D14;
+  --estrella:#C8891E;
+}
+h1,h2,h3,.cifra b{font-variant-numeric:lining-nums}
+h1{font-size:clamp(3rem,7.2vw,5.4rem);line-height:1}
+h2{font-size:clamp(2.3rem,4.8vw,3.5rem);line-height:1.04}
+h3{font-size:clamp(1.45rem,2.3vw,1.8rem)}
+.rotulo{letter-spacing:.22em}
+
+/* Portada: velo más oscuro para que el texto blanco no se pierda. */
+.portada .velo{background:
+  linear-gradient(to top,rgba(26,17,11,.86) 0%,rgba(26,17,11,.58) 42%,rgba(26,17,11,.34) 72%,rgba(26,17,11,.42) 100%)}
+.portada h1,.portada .entradilla,.portada .rotulo{text-shadow:0 1px 18px rgba(0,0,0,.28)}
+.portada .entradilla{color:#fff}
+
+/* Buscador: una sola píldora, todos los campos iguales. */
+.buscador{grid-template-columns:1.35fr 1fr 1fr .75fr auto;gap:0;align-items:center;
+  padding:8px 8px 8px 10px;border-radius:999px;box-shadow:0 16px 44px rgba(26,17,11,.28)}
+.buscador .campo{padding:8px 22px;gap:3px;border-left:1px solid var(--linea)}
+.buscador .campo:first-child{border-left:0}
+.buscador .campo label{font-size:10.5px;letter-spacing:.14em;color:var(--tinta);font-weight:600}
+.buscador .campo select,.buscador .campo input{
+  -webkit-appearance:none;appearance:none;border:0;border-radius:0;padding:0;
+  min-height:0;height:26px;line-height:26px;background:transparent;
+  font-size:15px;font-weight:400;color:var(--suave);width:100%;cursor:pointer}
+.buscador .campo select{padding-right:18px;background-repeat:no-repeat;background-position:right center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236B5D52' stroke-width='1.4'/%3E%3C/svg%3E")}
+.buscador .campo input::-webkit-calendar-picker-indicator{opacity:.5;cursor:pointer}
+.buscador .campo select:focus,.buscador .campo input:focus{outline:none;color:var(--tinta)}
+.buscador .campo:focus-within{background:var(--papel);border-radius:999px}
+.buscador .boton{height:54px;border-radius:999px;padding:0 26px;background:var(--mar)}
+.buscador .boton:hover{background:var(--cafe-hondo)}
+@media(max-width:900px){
+  .buscador{grid-template-columns:1fr 1fr;border-radius:18px;padding:10px}
+  .buscador .campo{border-left:0;border-bottom:1px solid var(--linea-suave);padding:12px 14px}
+  .buscador .campo:nth-child(2){border-right:1px solid var(--linea-suave)}
+  .buscador .campo:nth-child(4){grid-column:1/-1}
+  .buscador .campo:focus-within{border-radius:10px}
+  .buscador .boton{margin-top:10px}
+}
+.promesas i{background:#E3B98F}
+
+/* Cifras con números de la serif nueva. */
+.cifra b{font-size:clamp(2.6rem,5vw,3.6rem)}
+.cifra span{font-size:13px}
+
+/* Reseñas en tarjeta. */
+.resenas{gap:22px;align-items:stretch}
+.resena{background:var(--cal);border:1px solid var(--linea);border-radius:10px;
+  padding:34px 28px 24px;text-align:center;display:flex;flex-direction:column}
+.resena p{font-family:var(--texto);font-size:16px;line-height:1.62;color:#3F3127;
+  flex:1;display:flex;align-items:center;justify-content:center}
+.resena .estrellas{color:var(--estrella);font-size:19px;letter-spacing:4px;margin:20px 0 22px}
+.resena .quien{border-top:1px solid var(--linea);padding-top:18px}
+.resena .quien b{display:block;font-family:var(--display);font-size:1.45rem;font-weight:400;line-height:1.1}
+.resena .quien span{display:block;margin-top:6px;font-size:12.5px;color:var(--suave)}
+.resena cite{display:none}
+.resumen-resenas{margin-top:10px;font-size:14px;color:var(--suave)}
+.resumen-resenas b{color:var(--estrella);font-weight:500}
+@media(max-width:860px){
+  .resenas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;
+    margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+  .resenas::-webkit-scrollbar{display:none}
+  .resena{flex:0 0 84%;scroll-snap-align:center}
+}
+
+/* Cierre en café. */
+.cierre{background:var(--mar)}
+.cierre .boton{background:#F8F5EE;color:var(--tinta)}
+.cierre .boton:hover{background:#fff}
+.cierre .boton.linea{background:transparent;color:#fff}
+
+/* Pie: más oscuro, redes con icono y nombre de cada casa. */
+footer{background:#15100B}
+.sociales li{margin-bottom:10px}
+.social{display:inline-flex;align-items:center;gap:10px}
+.social svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.social svg .lleno{fill:currentColor;stroke:none}
+.social:hover svg{opacity:1}

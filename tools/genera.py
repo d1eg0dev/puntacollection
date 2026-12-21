@@ -174,8 +174,10 @@ def pagina(casa, casas, en):
     enlaces_pie = ''.join(
         f'<li><a href="{c["slug"]}.html">{esc(c["nombre"])}</a></li>' for c in casas)
     instagram_pie = ''.join(
-        f'<li><a href="https://instagram.com/{c["instagram"]}" rel="noopener">'
-        f'@{c["instagram"]}</a></li>' for c in casas)
+        f'<li><a class="social" href="https://instagram.com/{c["instagram"]}" target="_blank" rel="noopener">'
+        f'{ICONO_IG}<span>{esc(c["nombre"])}</span></a></li>' for c in casas) + (
+        f'<li><a class="social" href="https://www.tiktok.com/@puntavibes" target="_blank" rel="noopener">'
+        f'{ICONO_TT}<span>Punta Vibes</span></a></li>')
 
     otro_idioma = (f'../../casas/{casa["slug"]}.html' if en
                    else f'../en/houses/{casa["slug"]}.html')
@@ -208,7 +210,7 @@ def pagina(casa, casas, en):
 {etiquetas_seo}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{base}assets/estilo.css">
 </head>
 <body>
@@ -321,8 +323,8 @@ def pagina(casa, casas, en):
         <ul>{enlaces_pie}</ul>
       </div>
       <div>
-        <h4>Instagram</h4>
-        <ul>{instagram_pie}</ul>
+        <h4>{'Follow us' if en else 'Síguenos'}</h4>
+        <ul class="sociales">{instagram_pie}</ul>
       </div>
     </div>
     <div class="pie-bajo">
