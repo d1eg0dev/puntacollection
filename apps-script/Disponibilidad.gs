@@ -223,11 +223,42 @@ function fechaTexto_(v) {
   return String(v || '').trim();
 }
 
+/** Deja la hoja de reseñas con todas las columnas que usa la página:
+    agrega "fecha" y "estrellas" si faltan, sin tocar las filas que ya hay.
+    Correr una vez después de pegar esta versión del script. */
+function arreglaHojaResenas() {
+  var id = PropertiesService.getScriptProperties().getProperty('HOJA_RESENAS_ID');
+  if (!id) throw new Error('falta HOJA_RESENAS_ID: corre antes creaHojaResenas()');
+  var h = SpreadsheetApp.openById(id).getSheetByName(HOJA_RESENAS);
+  var cab = h.getRange(1, 1, 1, h.getLastColumn()).getValues()[0]
+    .map(function (c) { return String(c).trim().toLowerCase(); });
+  ['fecha', 'estrellas'].forEach(function (nombre) {
+    if (cab.indexOf(nombre) < 0) {
+      cab.push(nombre);
+      h.getRange(1, cab.length).setValue(nombre);
+      if (nombre === 'estrellas' && h.getLastRow() > 1)
+        h.getRange(2, cab.length, h.getLastRow() - 1, 1).setValue(5);
+    }
+  });
+  h.getRange(1, 1, 1, cab.length).setFontWeight('bold')
+    .setFontColor('#ffffff').setBackground('#633E2B');
+  h.setFrozenRows(1);
+  h.getRange('A:A').setWrap(true);
+  // Lista desplegable en "casa" y en "mostrar", para no escribir a mano.
+  var reglaCasa = SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Aloha Punta', 'Punta Vista', 'Punta Maeva', 'Punta Rosa'], true).build();
+  var reglaSi = SpreadsheetApp.newDataValidation().requireValueInList(['sí', 'no'], true).build();
+  h.getRange(2, cab.indexOf('casa') + 1, 500, 1).setDataValidation(reglaCasa);
+  h.getRange(2, cab.indexOf('mostrar') + 1, 500, 1).setDataValidation(reglaSi);
+  CacheService.getScriptCache().remove('resenas');
+  Logger.log('Columnas: ' + cab.join(' · '));
+}
+
 /** Crea la hoja de reseñas con las columnas puestas. Correr una vez. */
 function creaHojaResenas() {
   var ss = SpreadsheetApp.create('Punta Collection · Reseñas');
   var h = ss.getSheets()[0].setName(HOJA_RESENAS);
-  var cab = ['texto', 'nombre', 'lugar', 'casa', 'mostrar', 'orden', 'recibida'];
+  var cab = ['texto', 'nombre', 'lugar', 'casa', 'mostrar', 'orden', 'recibida', 'fecha', 'estrellas'];
   h.getRange(1, 1, 1, cab.length).setValues([cab])
     .setFontWeight('bold').setFontColor('#ffffff').setBackground('#1F5B57');
   h.setFrozenRows(1);
