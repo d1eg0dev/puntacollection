@@ -82,31 +82,68 @@
      Las del HTML son el respaldo: si la hoja responde, se sustituyen.
      Así el sitio nunca sale sin reseñas, ni cuando el script falla. */
   function resenas() {
+    var pista = $('lista-resenas');
+    if (!pista) return;
+    var en = document.documentElement.lang === 'en';
+    carrusel(pista);
     if (!DISPONIBILIDAD) return;
-    var caja = $('lista-resenas');
-    if (!caja) return;
+    // Si la hoja de reseñas tiene al menos tres, sustituyen a las del HTML
+    // (reseñas reales de Aloha Punta en Airbnb). Columnas opcionales de la
+    // hoja: fecha (AAAA-MM-DD) y estrellas.
     fetch(DISPONIBILIDAD + '?accion=resenas')
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        // Menos de tres se verían sueltas en una rejilla de tres, así que
-        // hasta entonces se quedan las del HTML, que son reseñas reales
-        // suyas y no texto de relleno.
         if (!d.ok || !d.resenas || d.resenas.length < 3) return;
-        var en = document.documentElement.lang === 'en';
-        var NOMBRES = {'aloha-punta': 'Aloha Punta', 'punta-vista': 'Punta Vista',
-          'punta-maeva': 'Punta Maeva', 'punta-rosa': 'Punta Rosa'};
-        // Hasta seis, en múltiplos de tres para que la rejilla no quede coja.
-        var lista = d.resenas.slice(0, d.resenas.length >= 6 ? 6 : 3);
-        caja.innerHTML = lista.map(function (r) {
-          var casa = NOMBRES[r.casa] || r.casa;
-          var linea = r.lugar || (casa ? (en ? 'Stayed at ' : 'Estancia en ') + casa : '');
-          return '<figure class="resena"><p>“' + esc(r.texto) + '”</p>' +
-            '<div class="estrellas" role="img" aria-label="' + (en ? '5 out of 5 stars' : '5 de 5 estrellas') + '">★★★★★</div>' +
-            '<figcaption class="quien"><b>' + esc(r.nombre || (en ? 'Guest' : 'Huésped')) + '</b>' +
-            (linea ? '<span>' + esc(linea) + '</span>' : '') + '</figcaption></figure>';
+        var colores = ['#C9A27E', '#8FA39A', '#B98E7A', '#9C8FB0', '#C2A46B', '#7F9BB0'];
+        var verif = pista.querySelector('.verif');
+        verif = verif ? verif.outerHTML : '';
+        pista.innerHTML = d.resenas.slice(0, 12).map(function (r, i) {
+          var n = r.nombre || (en ? 'Guest' : 'Huésped');
+          var est = Math.max(1, Math.min(5, Number(r.estrellas) || 5));
+          return '<article class="ab-tarjeta"><header>' +
+            '<span class="ab-avatar" style="background:' + colores[i % colores.length] + '" aria-hidden="true">' + esc(n.charAt(0)) + '</span>' +
+            '<span class="ab-quien"><b>' + esc(n) + '</b>' + (r.fecha ? '<time>' + esc(r.fecha) + '</time>' : (r.lugar ? '<time>' + esc(r.lugar) + '</time>' : '')) + '</span>' +
+            '<span class="ab-marca" aria-hidden="true">airbnb</span></header>' +
+            '<div class="ab-estrellas"><span role="img" aria-label="' + est + (en ? ' out of 5 stars' : ' de 5 estrellas') + '">' +
+            '★★★★★'.slice(0, est) + '</span>' + verif + '</div>' +
+            '<p class="ab-texto">' + esc(r.texto) + '</p>' +
+            '<button type="button" class="ab-mas" hidden>' + (en ? 'Read more' : 'Leer más') + '</button></article>';
         }).join('');
+        carrusel(pista);
       })
       .catch(function () { /* se quedan las del HTML */ });
+  }
+
+  // Flechas, "Leer más" solo donde el texto está cortado.
+  function carrusel(pista) {
+    var caja = pista.parentNode;
+    var prev = caja.querySelector('.ab-prev'), next = caja.querySelector('.ab-next');
+    function paso() {
+      var t = pista.querySelector('.ab-tarjeta');
+      return t ? t.getBoundingClientRect().width + 16 : pista.clientWidth;
+    }
+    function estado() {
+      if (prev) prev.disabled = pista.scrollLeft <= 4;
+      if (next) next.disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 4;
+    }
+    if (prev && !prev.dataset.listo) {
+      prev.dataset.listo = next.dataset.listo = '1';
+      prev.addEventListener('click', function () { pista.scrollBy({ left: -paso(), behavior: 'smooth' }); });
+      next.addEventListener('click', function () { pista.scrollBy({ left: paso(), behavior: 'smooth' }); });
+      pista.addEventListener('scroll', estado, { passive: true });
+      window.addEventListener('resize', estado);
+    }
+    pista.querySelectorAll('.ab-tarjeta').forEach(function (t) {
+      var p = t.querySelector('.ab-texto'), b = t.querySelector('.ab-mas');
+      if (!p || !b) return;
+      b.hidden = p.scrollHeight <= p.clientHeight + 2;
+      b.onclick = function () {
+        var abierta = t.classList.toggle('abierta');
+        b.textContent = abierta ? (document.documentElement.lang === 'en' ? 'Read less' : 'Leer menos')
+                                : (document.documentElement.lang === 'en' ? 'Read more' : 'Leer más');
+      };
+    });
+    estado();
   }
 
   function esc(s) {
