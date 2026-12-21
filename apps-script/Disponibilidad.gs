@@ -192,7 +192,7 @@ function resenas_() {
   var h = SpreadsheetApp.openById(id).getSheetByName(HOJA_RESENAS);
   if (!h || h.getLastRow() < 2) return [];
 
-  var filas = h.getRange(1, 1, h.getLastRow(), 7).getValues();
+  var filas = h.getRange(1, 1, h.getLastRow(), Math.max(7, h.getLastColumn())).getValues();
   var cab = filas.shift().map(function (c) { return String(c).trim().toLowerCase(); });
   function col(nombre) { return cab.indexOf(nombre); }
 
@@ -207,6 +207,8 @@ function resenas_() {
       nombre: String(f[col('nombre')] || '').trim(),
       lugar: String(f[col('lugar')] || '').trim(),
       casa: String(f[col('casa')] || '').trim(),
+      fecha: col('fecha') >= 0 ? fechaTexto_(f[col('fecha')]) : '',
+      estrellas: col('estrellas') >= 0 ? Number(f[col('estrellas')]) || 5 : 5,
       orden: Number(f[col('orden')]) || 999
     });
   });
@@ -214,6 +216,11 @@ function resenas_() {
 
   cache.put('resenas', JSON.stringify(salida), 600);
   return salida;
+}
+
+function fechaTexto_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, 'America/Mexico_City', 'yyyy-MM-dd');
+  return String(v || '').trim();
 }
 
 /** Crea la hoja de reseñas con las columnas puestas. Correr una vez. */
