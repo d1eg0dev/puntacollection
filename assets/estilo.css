@@ -597,3 +597,7 @@ footer{background:#15100B}
   .ab-pista{margin:0 -20px;padding:4px 20px 10px}
   .ab-tarjeta{flex-basis:84%}
 }
+.ab-ver{display:inline-block;margin-top:18px;padding:11px 18px;border-radius:999px;border:1px solid var(--tinta);
+  font-size:13px;font-weight:500;color:var(--tinta);text-decoration:none}
+.ab-ver:hover{background:var(--tinta);color:#fff}
+.ab-enlace{color:inherit;text-decoration:underline;text-underline-offset:3px}

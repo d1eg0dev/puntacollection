@@ -247,7 +247,7 @@ def pagina(casa, casas, en):
       <span><b>{esc(casa['huespedes'])}</b> {t['huespedes']}</span>
       <span><b>{esc(casa['recamaras'])}</b> {t['recamaras']}</span>
       <span><b>{esc(casa['banos'])}</b> {t['banos']}</span>
-      <span>★ {esc(casa['estrellas'])} · {esc(casa['resenas'])} {t['resenas']}</span>
+      {f'<a class="ab-enlace" href="{esc(casa["airbnb"])}" target="_blank" rel="noopener">★ {esc(casa["estrellas"])} · {esc(casa["resenas"])} {t["resenas"]} en Airbnb →</a>' if casa.get('airbnb') and not en else (f'<a class="ab-enlace" href="{esc(casa["airbnb"])}" target="_blank" rel="noopener">★ {esc(casa["estrellas"])} · {esc(casa["resenas"])} {t["resenas"]} on Airbnb →</a>' if casa.get('airbnb') else f'<span>★ {esc(casa["estrellas"])} · {esc(casa["resenas"])} {t["resenas"]}</span>')}
       <span>{esc(casa['ubicacion'][idioma])}</span>
     </div>
     {redes(casa, en)}
