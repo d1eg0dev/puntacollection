@@ -92,10 +92,18 @@
         // hasta entonces se quedan las del HTML, que son reseñas reales
         // suyas y no texto de relleno.
         if (!d.ok || !d.resenas || d.resenas.length < 3) return;
-        caja.innerHTML = d.resenas.slice(0, 3).map(function (r) {
-          var firma = [r.nombre, r.lugar].filter(Boolean).join(' · ');
+        var en = document.documentElement.lang === 'en';
+        var NOMBRES = {'aloha-punta': 'Aloha Punta', 'punta-vista': 'Punta Vista',
+          'punta-maeva': 'Punta Maeva', 'punta-rosa': 'Punta Rosa'};
+        // Hasta seis, en múltiplos de tres para que la rejilla no quede coja.
+        var lista = d.resenas.slice(0, d.resenas.length >= 6 ? 6 : 3);
+        caja.innerHTML = lista.map(function (r) {
+          var casa = NOMBRES[r.casa] || r.casa;
+          var linea = r.lugar || (casa ? (en ? 'Stayed at ' : 'Estancia en ') + casa : '');
           return '<figure class="resena"><p>“' + esc(r.texto) + '”</p>' +
-            (firma ? '<cite>' + esc(firma) + '</cite>' : '') + '</figure>';
+            '<div class="estrellas" role="img" aria-label="' + (en ? '5 out of 5 stars' : '5 de 5 estrellas') + '">★★★★★</div>' +
+            '<figcaption class="quien"><b>' + esc(r.nombre || (en ? 'Guest' : 'Huésped')) + '</b>' +
+            (linea ? '<span>' + esc(linea) + '</span>' : '') + '</figcaption></figure>';
         }).join('');
       })
       .catch(function () { /* se quedan las del HTML */ });
