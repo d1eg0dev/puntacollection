@@ -601,3 +601,44 @@ footer{background:#15100B}
   font-size:13px;font-weight:500;color:var(--tinta);text-decoration:none}
 .ab-ver:hover{background:var(--tinta);color:#fff}
 .ab-enlace{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Reseñas sobre foto, tarjetas grandes (dic 2026, según la captura del cliente) */
+.ab-resenas{position:relative;overflow:hidden;background:#2B1D14;color:#fff}
+.ab-resenas .envoltura{position:relative;z-index:1}
+.ab-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px);transform:scale(1.04)}
+.ab-velo{position:absolute;inset:0;background:rgba(26,17,11,.58)}
+.ab-resenas .rotulo{color:#fff;letter-spacing:.28em}
+.ab-resenas h2{color:#fff}
+.ab-bloque{grid-template-columns:260px minmax(0,1fr);gap:36px}
+.ab-resumen{background:rgba(255,255,255,.94);color:#222;border-radius:6px;padding:30px 20px}
+.ab-excelente{font-size:30px;color:#222}
+.ab-grandes{font-size:38px}
+.ab-base{font-size:16px;color:#222}
+.ab-logo{display:flex;justify-content:center;align-items:center;min-height:44px}
+.ab-logo img{height:40px;width:auto}
+.ab-logo img + span{display:none}
+.ab-casa{color:#717171}
+.ab-ver{border-color:#222;color:#222}
+.ab-tarjeta{border-radius:3px;padding:30px 28px 24px;min-height:300px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.ab-avatar{width:56px;height:56px;font-size:22px}
+.ab-quien b{font-size:19px}
+.ab-quien time{font-size:15px}
+.ab-marca{font-size:15px}
+.ab-estrellas{font-size:22px;margin:18px 0 12px}
+.ab-estrellas .verif{width:20px;height:20px}
+.ab-texto{font-size:17px;line-height:1.6;-webkit-line-clamp:4}
+.ab-mas{font-size:15px;text-decoration:none;color:#717171}
+.ab-flecha{background:transparent;border:0;color:#fff;font-size:44px;width:44px;height:60px}
+.ab-flecha:hover{color:#fff;opacity:.75}
+@media(max-width:760px){.ab-tarjeta{min-height:0}.ab-resumen{padding:24px 16px}}
+.ab-tarjeta{position:relative}
+.ab-tarjeta header{padding-right:58px}
+.ab-marca{position:absolute;top:24px;right:24px}
+.ab-quien time{white-space:nowrap}
+.ab-avatar{width:52px;height:52px}
+.ab-quien b{font-size:18px;line-height:1.25}
+@media(min-width:1200px){.ab-resenas .envoltura{max-width:1320px}}
+@media(max-width:760px){
+  .ab-bloque{grid-template-columns:1fr;gap:22px}
+  .ab-resumen{max-width:340px;margin:0 auto;width:100%}
+}
